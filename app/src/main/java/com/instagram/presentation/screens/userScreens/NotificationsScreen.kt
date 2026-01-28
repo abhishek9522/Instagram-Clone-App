@@ -39,6 +39,7 @@ import timber.log.Timber
 fun NotificationsScreen(
     userViewModel: UserViewModel = hiltViewModel()
 ) {
+
     val userViewState by userViewModel.viewState.collectAsState()
 
 
