@@ -53,7 +53,7 @@ fun ProfileScreen(
         }
         items(posts) {
             if (it?.media[0]?.type == MediaType.VIDEO) AsyncImage(
-                model = R.drawable.astronaut_nord, null, modifier = Modifier.aspectRatio(1f),
+                model = R.drawable.profile, null, modifier = Modifier.aspectRatio(1f),
                 contentScale = ContentScale.Crop
             )
             else

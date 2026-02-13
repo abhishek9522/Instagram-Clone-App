@@ -7,27 +7,30 @@ import com.instagram.presentation.components.posts.MediaType
 import java.time.ZoneId
 
 object PostMapper {
+
     fun PostDto.toPost(): Post {
         return Post(
-            id = this.id,
-            username = this.username,
-            userId = this.userId,
-            profilePic = this.profilePic,
-            caption = this.caption,
-            media = this.media.map { it -> it.toMedia() },
-            likesCount = this.likesCount,
-            commentsCount = this.commentsCount,
-            createdAt = this.createdAt?.toDate()?.toInstant()?.atZone(ZoneId.systemDefault())
+            id = id,
+            username = username,
+            userId = userId,
+            profilePic = profilePic,
+            caption = caption,
+            media = media.map { it.toMedia() },
+            likesCount = likesCount,
+            commentsCount = commentsCount,
+            createdAt = createdAt
+                ?.toDate()
+                ?.toInstant()
+                ?.atZone(ZoneId.systemDefault())
                 ?.toLocalDateTime()
         )
     }
 
-
     fun PostDto.MediaDto.toMedia(): Media {
         return Media(
-            id = this.id.toIntOrNull() ?: 0,
-            url = this.url,
-            type = MediaType.Companion.fromType(this.type) ?: MediaType.IMAGE
+            id = id.hashCode(),   // ✅ safe & stable for UI
+            url = url,
+            type = MediaType.fromType(type) ?: MediaType.IMAGE
         )
     }
 }

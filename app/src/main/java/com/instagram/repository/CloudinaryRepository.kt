@@ -71,5 +71,4 @@ class CloudinaryRepository @Inject constructor(
             else -> "https://$url"
         }
     }
-
 }

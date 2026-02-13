@@ -6,37 +6,41 @@ import com.instagram.domain.models.User
 import java.time.ZoneId
 
 object UserMapper {
+
     fun UserDto.toDomainUser(): User {
         return User(
-            name = this.name,
-            username = this.username,
-            userId = this.id,
-            posts = this.posts,
-            friends = this.friends,
-            bio = this.bio,
-            profilePic = this.profilePic,
-            email = this.email,
-            createdAt = this.createdAt?.toDate()?.toInstant()?.atZone(ZoneId.systemDefault())
-                ?.toLocalDateTime(),
+            name = name,
+            username = username,
+            userId = id,
+            posts = posts,
+            friends = friends,
+            bio = bio,
+            profilePic = profilePic,
+            email = email,
+            createdAt = createdAt
+                ?.toDate()
+                ?.toInstant()
+                ?.atZone(ZoneId.systemDefault())
+                ?.toLocalDateTime()
         )
     }
 
     fun FirebaseUser.toDomainUser(): User {
         return User(
-            userId = this.uid,
-            email = this.email ?: "",
+            userId = uid,
+            email = email ?: ""
         )
     }
 
     fun User.toUserDto(): UserDto {
         return UserDto(
-            name = this.name,
-            username = this.username,
-            posts = this.posts,
-            friends = this.friends,
-            bio = this.bio,
-            profilePic = this.profilePic,
-            email = this.email,
+            name = name,
+            username = username,
+            posts = posts,
+            friends = friends,
+            bio = bio,
+            profilePic = profilePic,
+            email = email
         )
     }
 }
